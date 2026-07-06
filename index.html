@@ -1,0 +1,2140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#0B0B0D">
+    <title>RK's Tattoo Studio | Art That Lives Forever</title>
+    <meta name="description" content="Award-winning tattoo studio in Goa creating timeless custom artwork. Premium tattoo artistry since 2010.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@300;400;500;600&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0B0B0D;
+            --surface: #131417;
+            --accent-cyan: #6EE7F9;
+            --accent-violet: #8B5CF6;
+            --accent-gold: #D4AF37;
+            --text: #F5F5F5;
+            --text-muted: #9CA3AF;
+            --font-heading: 'Sora', sans-serif;
+            --font-body: 'Manrope', sans-serif;
+            --font-accent: 'Cormorant Garamond', serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            cursor: none;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Custom Cursor */
+        .cursor {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent-cyan);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transition: transform 0.1s ease, background 0.2s ease;
+            mix-blend-mode: difference;
+        }
+
+        .cursor-glow {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(110, 231, 249, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+        }
+
+        .cursor.hover {
+            transform: scale(2);
+            background: rgba(110, 231, 249, 0.1);
+        }
+
+        /* Navigation */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1.5rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(180deg, rgba(11, 11, 13, 0.8) 0%, transparent 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .nav-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        .nav-logo span {
+            color: var(--accent-cyan);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            font-size: 0.85rem;
+            font-weight: 400;
+            color: var(--text-muted);
+            text-decoration: none;
+            letter-spacing: 0.02em;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--accent-cyan);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-cta {
+            padding: 0.75rem 1.5rem;
+            background: transparent;
+            border: 1px solid var(--accent-cyan);
+            color: var(--accent-cyan);
+            font-family: var(--font-body);
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .nav-cta:hover {
+            background: var(--accent-cyan);
+            color: var(--bg);
+        }
+
+        .nav-mobile-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .nav-mobile-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100dvh;
+            min-height: 600px;
+            max-height: 900px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg video,
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) contrast(1.1);
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(180deg, rgba(11, 11, 13, 0.4) 0%, transparent 30%, transparent 60%, rgba(11, 11, 13, 0.9) 100%),
+                linear-gradient(90deg, rgba(11, 11, 13, 0.5) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            max-width: 900px;
+            padding: 0 clamp(1rem, 4vw, 2rem);
+            width: 100%;
+        }
+
+        .hero-label {
+            font-family: var(--font-accent);
+            font-size: clamp(0.65rem, 2vw, 1rem);
+            font-weight: 400;
+            color: var(--accent-cyan);
+            letter-spacing: clamp(0.15em, 0.3em, 0.3em);
+            text-transform: uppercase;
+            margin-bottom: clamp(0.75rem, 2vw, 1.5rem);
+            opacity: 0;
+        }
+
+        .hero-title {
+            font-family: var(--font-heading);
+            font-size: clamp(2.5rem, 10vw, 8rem);
+            font-weight: 300;
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            margin-bottom: clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .hero-title .word {
+            display: inline-block;
+            overflow: hidden;
+        }
+
+        .hero-title .char {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.875rem, 2.5vw, 1.25rem);
+            font-weight: 300;
+            color: var(--text-muted);
+            max-width: clamp(280px, 80vw, 500px);
+            margin: 0 auto clamp(1.5rem, 5vw, 3rem);
+            line-height: 1.7;
+            padding: 0 0.5rem;
+        }
+
+        .hero-ctas {
+            display: flex;
+            gap: clamp(0.75rem, 2vw, 1rem);
+            justify-content: center;
+            flex-wrap: wrap;
+            width: 100%;
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        .btn-primary {
+            flex: 1;
+            min-width: 160px;
+            padding: clamp(0.875rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2.5rem);
+            background: var(--accent-cyan);
+            color: var(--bg);
+            font-family: var(--font-body);
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(110, 231, 249, 0.3);
+        }
+
+        .btn-secondary {
+            flex: 1;
+            min-width: 160px;
+            padding: clamp(0.875rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2.5rem);
+            background: transparent;
+            color: var(--text);
+            font-family: var(--font-body);
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            text-align: center;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            opacity: 0;
+        }
+
+        .scroll-indicator span {
+            font-size: 0.7rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .scroll-line {
+            width: 1px;
+            height: 60px;
+            background: linear-gradient(180deg, var(--accent-cyan), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes scrollPulse {
+            0%, 100% { opacity: 0.3; transform: scaleY(0.5); }
+            50% { opacity: 1; transform: scaleY(1); }
+        }
+
+        /* Stats Section */
+        .stats {
+            padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 4rem);
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: clamp(1rem, 2vw, 2rem);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: clamp(1.25rem, 3vw, 2rem);
+            position: relative;
+        }
+
+        .stat-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            height: 60%;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item:last-child::after {
+            display: none;
+        }
+
+        .stat-number {
+            font-family: var(--font-heading);
+            font-size: clamp(1.75rem, 4vw, 4rem);
+            font-weight: 300;
+            background: linear-gradient(135deg, var(--text) 0%, var(--accent-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: clamp(0.65rem, 1.5vw, 0.85rem);
+            color: var(--text-muted);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            line-height: 1.4;
+        }
+
+        /* Why RK's Section */
+        .why-section {
+            padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 4rem);
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+        }
+
+        .section-label {
+            font-family: var(--font-accent);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            color: var(--accent-cyan);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+            display: block;
+        }
+
+        .section-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.75rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: clamp(1rem, 2vw, 2rem);
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            position: relative;
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            background: rgba(19, 20, 23, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+            overflow: hidden;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .why-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-cyan), transparent);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .why-card:hover::before {
+            opacity: 1;
+        }
+
+        .why-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(110, 231, 249, 0.2);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+        }
+
+        .why-icon {
+            width: clamp(36px, 8vw, 48px);
+            height: clamp(36px, 8vw, 48px);
+            margin-bottom: 1rem;
+            color: var(--accent-cyan);
+        }
+
+        .why-card h3 {
+            font-family: var(--font-heading);
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            font-weight: 400;
+            margin-bottom: 0.75rem;
+        }
+
+        .why-card p {
+            font-size: clamp(0.85rem, 2vw, 0.95rem);
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* Featured Work Section */
+        .work-section {
+            padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 4rem);
+            background: var(--surface);
+        }
+
+        .work-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .work-filters {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            padding: 0.5rem 1rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-muted);
+            font-family: var(--font-body);
+            font-size: 0.7rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        .work-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-auto-rows: clamp(180px, 25vw, 300px);
+            gap: clamp(0.75rem, 1.5vw, 1.5rem);
+        }
+
+        .work-item {
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .work-item:nth-child(1) { grid-column: span 7; grid-row: span 2; }
+        .work-item:nth-child(2) { grid-column: span 5; }
+        .work-item:nth-child(3) { grid-column: span 5; }
+        .work-item:nth-child(4) { grid-column: span 4; }
+        .work-item:nth-child(5) { grid-column: span 4; }
+        .work-item:nth-child(6) { grid-column: span 4; }
+
+        .work-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .work-item:hover img {
+            filter: grayscale(0%);
+            transform: scale(1.1);
+        }
+
+        .work-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, transparent 50%, rgba(11, 11, 13, 0.9) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            display: flex;
+            align-items: flex-end;
+            padding: clamp(1rem, 2vw, 2rem);
+        }
+
+        .work-item:hover .work-overlay {
+            opacity: 1;
+        }
+
+        .work-info h4 {
+            font-family: var(--font-heading);
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 400;
+            margin-bottom: 0.25rem;
+        }
+
+        .work-info span {
+            font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Artist Spotlight */
+        .artist-section {
+            padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 4rem);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: clamp(2rem, 6vw, 6rem);
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .artist-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+
+        .artist-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .artist-image::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(110, 231, 249, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .artist-content {
+            padding: clamp(1rem, 2vw, 2rem) 0;
+        }
+
+        .artist-label {
+            font-family: var(--font-accent);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            color: var(--accent-cyan);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .artist-name {
+            font-family: var(--font-heading);
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: clamp(1rem, 3vw, 2rem);
+        }
+
+        .artist-bio {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: clamp(1.5rem, 3vw, 2.5rem);
+            max-width: 100%;
+        }
+
+        .artist-achievements {
+            display: flex;
+            flex-wrap: wrap;
+            gap: clamp(1rem, 2vw, 2rem);
+            margin-bottom: clamp(1.5rem, 4vw, 3rem);
+        }
+
+        .achievement {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .achievement-icon {
+            width: clamp(32px, 6vw, 40px);
+            height: clamp(32px, 6vw, 40px);
+            border: 1px solid var(--accent-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-gold);
+            flex-shrink: 0;
+        }
+
+        .achievement span {
+            font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+            color: var(--text-muted);
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            padding: clamp(4rem, 10vw, 8rem) clamp(1rem, 4vw, 4rem);
+            background: var(--surface);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+        }
+
+        .google-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.6rem 1.25rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 100px;
+            margin-bottom: 1.5rem;
+        }
+
+        .google-badge svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .google-badge span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.15rem;
+            color: var(--accent-gold);
+        }
+
+        .reviews-slider {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+            overflow: hidden;
+            padding: 0 1rem;
+        }
+
+        .reviews-track {
+            display: flex;
+            gap: clamp(1rem, 2vw, 2rem);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .review-card {
+            flex: 0 0 clamp(280px, 85vw, 380px);
+            padding: clamp(1.5rem, 3vw, 2.5rem);
+            background: rgba(19, 20, 23, 0.6);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            border-radius: 2px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+            gap: 1rem;
+        }
+
+        .reviewer {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .reviewer-avatar {
+            width: clamp(40px, 8vw, 48px);
+            height: clamp(40px, 8vw, 48px);
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-violet));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+        }
+
+        .reviewer-info h4 {
+            font-family: var(--font-heading);
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            font-weight: 500;
+        }
+
+        .reviewer-info span {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        .review-text {
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            line-height: 1.7;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        .reviews-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: clamp(2rem, 4vw, 3rem);
+        }
+
+        .review-nav-btn {
+            width: clamp(40px, 8vw, 48px);
+            height: clamp(40px, 8vw, 48px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: transparent;
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .review-nav-btn:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Booking CTA */
+        .booking-section {
+            padding: clamp(5rem, 12vw, 10rem) clamp(1rem, 4vw, 4rem);
+            text-align: center;
+            position: relative;
+        }
+
+        .booking-section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: clamp(300px, 80vw, 600px);
+            height: clamp(300px, 80vw, 600px);
+            background: radial-gradient(circle, rgba(110, 231, 249, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .booking-title {
+            font-family: var(--font-heading);
+            font-size: clamp(1.75rem, 5vw, 4rem);
+            font-weight: 300;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.25rem;
+            position: relative;
+        }
+
+        .booking-subtitle {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            color: var(--text-muted);
+            max-width: 100%;
+            margin: 0 auto clamp(1.5rem, 4vw, 3rem);
+            line-height: 1.7;
+            padding: 0 1rem;
+        }
+
+        .booking-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .booking-buttons .btn-primary,
+        .booking-buttons .btn-whatsapp {
+            min-width: clamp(200px, 80vw, auto);
+        }
+
+        .btn-whatsapp {
+            flex: 1;
+            min-width: 160px;
+            padding: clamp(0.875rem, 2vw, 1rem) clamp(1.5rem, 4vw, 2.5rem);
+            background: #25D366;
+            color: white;
+            font-family: var(--font-body);
+            font-size: clamp(0.75rem, 2vw, 0.85rem);
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            text-align: center;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            padding: clamp(2rem, 5vw, 4rem);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: clamp(1.25rem, 3vw, 1.5rem);
+            font-weight: 600;
+            letter-spacing: -0.02em;
+        }
+
+        .footer-logo span {
+            color: var(--accent-cyan);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: clamp(1rem, 3vw, 2rem);
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .footer-links svg {
+            width: clamp(16px, 3vw, 20px);
+            height: clamp(16px, 3vw, 20px);
+        }
+
+        .footer-copy {
+            font-size: clamp(0.7rem, 1.5vw, 0.8rem);
+            color: var(--text-muted);
+            width: 100%;
+        }
+
+        /* Social Proof Bar */
+        .social-proof {
+            padding: clamp(2rem, 5vw, 3rem) clamp(1rem, 4vw, 4rem);
+            background: var(--surface);
+            display: flex;
+            justify-content: center;
+            gap: clamp(1.5rem, 4vw, 4rem);
+            flex-wrap: wrap;
+        }
+
+        .proof-item {
+            display: flex;
+            align-items: center;
+            gap: clamp(0.75rem, 2vw, 1rem);
+        }
+
+        .proof-icon {
+            width: clamp(36px, 8vw, 48px);
+            height: clamp(36px, 8vw, 48px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-cyan);
+            flex-shrink: 0;
+        }
+
+        .proof-text strong {
+            display: block;
+            font-family: var(--font-heading);
+            font-size: clamp(1rem, 2.5vw, 1.25rem);
+            font-weight: 500;
+        }
+
+        .proof-text span {
+            font-size: clamp(0.65rem, 1.5vw, 0.8rem);
+            color: var(--text-muted);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 999;
+            padding: 5rem 1.5rem 2rem;
+            flex-direction: column;
+            gap: 0;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s ease, visibility 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            font-family: var(--font-heading);
+            font-size: clamp(1.5rem, 5vw, 2rem);
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            padding: clamp(0.75rem, 2vw, 1rem) 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: block;
+        }
+
+        .mobile-menu a:last-child {
+            margin-top: 1.5rem;
+            border-bottom: none;
+            color: var(--accent-cyan);
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent-cyan);
+        }
+
+        .mobile-menu-close {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            width: 40px;
+            height: 40px;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-close:hover {
+            border-color: var(--accent-cyan);
+            color: var(--accent-cyan);
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-item:nth-child(2)::after {
+                display: none;
+            }
+
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+                max-width: 700px;
+            }
+
+            .artist-section {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .artist-image {
+                max-height: 500px;
+            }
+
+            .work-grid {
+                grid-template-columns: repeat(6, 1fr);
+                grid-auto-rows: clamp(150px, 25vw, 280px);
+            }
+
+            .work-item:nth-child(1) { grid-column: span 6; grid-row: span 1; }
+            .work-item:nth-child(2) { grid-column: span 3; }
+            .work-item:nth-child(3) { grid-column: span 3; }
+            .work-item:nth-child(4),
+            .work-item:nth-child(5),
+            .work-item:nth-child(6) { grid-column: span 2; }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                padding: 0.875rem 1.25rem;
+                padding-top: max(0.875rem, env(safe-area-inset-top));
+            }
+
+            .nav-mobile-toggle {
+                padding: 10px;
+                margin-right: calc(-10px + env(safe-area-inset-right));
+                display: flex;
+            }
+
+            .mobile-menu {
+                padding-top: calc(5rem + env(safe-area-inset-top));
+                padding-bottom: calc(2rem + env(safe-area-inset-bottom));
+                padding-left: calc(1.5rem + env(safe-area-inset-left));
+                padding-right: calc(1.5rem + env(safe-area-inset-right));
+            }
+
+            .mobile-menu-close {
+                top: calc(1.25rem + env(safe-area-inset-top));
+                right: calc(1.25rem + env(safe-area-inset-right));
+            }
+
+            .footer {
+                padding-bottom: calc(clamp(2rem, 5vw, 4rem) + env(safe-area-inset-bottom));
+            }
+
+            .nav-logo {
+                font-size: 1.25rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 0 1.25rem;
+            }
+
+            .hero-label {
+                font-size: clamp(0.7rem, 2vw, 1rem);
+                margin-bottom: 1rem;
+            }
+
+            .hero-title {
+                font-size: clamp(2.5rem, 12vw, 8rem);
+            }
+
+            .hero-subtitle {
+                font-size: clamp(0.9rem, 3vw, 1.25rem);
+                margin-bottom: 2rem;
+                padding: 0 0.5rem;
+            }
+
+            .hero-ctas {
+                flex-direction: column;
+                width: 100%;
+                padding: 0 1rem;
+            }
+
+            .hero-ctas .btn-primary,
+            .hero-ctas .btn-secondary {
+                width: 100%;
+                justify-content: center;
+                padding: 1rem 1.5rem;
+            }
+
+            .scroll-indicator {
+                bottom: 2rem;
+            }
+
+            .scroll-line {
+                height: 40px;
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+                padding: clamp(2rem, 6vw, 4rem) clamp(1rem, 3vw, 2rem);
+                gap: clamp(0.5rem, 2vw, 1rem);
+            }
+
+            .stat-item {
+                padding: clamp(1rem, 3vw, 1.5rem) 0.5rem;
+            }
+
+            .stat-number {
+                font-size: clamp(1.5rem, 6vw, 2.5rem);
+            }
+
+            .stat-label {
+                font-size: clamp(0.6rem, 1.8vw, 0.8rem);
+            }
+
+            .why-grid {
+                grid-template-columns: 1fr;
+                max-width: 500px;
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: clamp(0.5rem, 1.5vw, 1rem);
+            }
+
+            .work-item:nth-child(1) { grid-column: span 2; }
+            .work-item:nth-child(2),
+            .work-item:nth-child(3) { grid-column: span 1; }
+            .work-item:nth-child(4),
+            .work-item:nth-child(5),
+            .work-item:nth-child(6) { grid-column: span 1; }
+
+            .artist-section {
+                gap: 2rem;
+            }
+
+            .artist-image {
+                max-height: 350px;
+            }
+
+            .artist-name {
+                font-size: clamp(1.75rem, 7vw, 3rem);
+            }
+
+            .artist-achievements {
+                gap: 1rem;
+            }
+
+            .achievement span {
+                font-size: 0.7rem;
+            }
+
+            .review-card {
+                flex: 0 0 clamp(260px, 85vw, 320px);
+            }
+
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .footer-links {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .social-proof {
+                padding: 1.5rem 1rem;
+                gap: 1.5rem;
+            }
+
+            .proof-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 0.5rem;
+            }
+
+            .cursor,
+            .cursor-glow {
+                display: none;
+            }
+
+            body {
+                cursor: auto;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: clamp(2.25rem, 14vw, 3.5rem);
+            }
+
+            .work-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .work-item:nth-child(1),
+            .work-item:nth-child(2),
+            .work-item:nth-child(3),
+            .work-item:nth-child(4),
+            .work-item:nth-child(5),
+            .work-item:nth-child(6) {
+                grid-column: span 1;
+            }
+
+            .work-grid {
+                grid-auto-rows: clamp(200px, 55vw, 350px);
+            }
+
+            .artist-achievements {
+                flex-direction: column;
+                gap: 0.75rem;
+            }
+
+            .achievement {
+                width: 100%;
+            }
+
+            .achievement span {
+                font-size: 0.75rem;
+            }
+        }
+
+        /* Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        /* Loading Screen */
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 10000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .loader-logo {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            font-weight: 600;
+        }
+
+        .loader-logo span {
+            color: var(--accent-cyan);
+        }
+
+        .loader-bar {
+            width: 200px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loader-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 0;
+            background: var(--accent-cyan);
+            animation: loading 2s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0; }
+            100% { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Loader -->
+    <div class="loader">
+        <div class="loader-logo">RK<span>'s</span></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-glow"></div>
+
+    <!-- Navigation -->
+    <nav class="nav">
+        <a href="#" class="nav-logo">RK<span>'s</span></a>
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#work">Portfolio</a></li>
+            <li><a href="#artist">Artists</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="nav-cta">Book Consultation</button></li>
+        </ul>
+        <div class="nav-mobile-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <button class="mobile-menu-close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+        <a href="#" class="mobile-home">Home</a>
+        <a href="#work">Portfolio</a>
+        <a href="#artist">Artists</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#contact" class="mobile-cta">Book Consultation</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg">
+            <img src="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=1920&q=80" srcset="https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=480&q=75 480w, https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=768&q=80 768w, https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=1200&q=80 1200w, https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?w=1920&q=80 1920w" sizes="100vw" alt="Tattoo artist at work" loading="eager" fetchpriority="high">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <p class="hero-label">Goa's Premier Tattoo Studio</p>
+            <h1 class="hero-title">
+                <span class="word">Art</span>
+                <span class="word">That</span>
+                <span class="word">Lives</span>
+                <span class="word">Forever.</span>
+            </h1>
+            <p class="hero-subtitle">Award-winning tattoo studio in Goa creating timeless custom artwork since 2010.</p>
+            <div class="hero-ctas">
+                <a href="#contact" class="btn-primary">Book Consultation</a>
+                <a href="#work" class="btn-secondary">View Portfolio</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats">
+        <div class="stat-item reveal">
+            <div class="stat-number">Since 2010</div>
+            <div class="stat-label">Years of Excellence</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">5000+</div>
+            <div class="stat-label">Tattoos Created</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">4.9★</div>
+            <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat-item reveal">
+            <div class="stat-number">12</div>
+            <div class="stat-label">Award Winning Artists</div>
+        </div>
+    </section>
+
+    <!-- Social Proof -->
+    <section class="social-proof">
+        <div class="proof-item reveal">
+            <div class="proof-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </div>
+            <div class="proof-text">
+                <strong>Best Studio</strong>
+                <span>India Tattoo Awards 2024</span>
+            </div>
+        </div>
+        <div class="proof-item reveal">
+            <div class="proof-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="proof-text">
+                <strong>5000+</strong>
+                <span>Happy Clients</span>
+            </div>
+        </div>
+        <div class="proof-item reveal">
+            <div class="proof-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div class="proof-text">
+                <strong>16+ Years</strong>
+                <span>Experience</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why RK's Section -->
+    <section class="why-section" id="about">
+        <div class="section-header reveal">
+            <span class="section-label">Why Choose Us</span>
+            <h2 class="section-title">Crafted with Excellence</h2>
+        </div>
+        <div class="why-grid">
+            <div class="why-card reveal">
+                <svg class="why-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <h3>Precision</h3>
+                <p>Every line is intentional. We obsess over detail, creating artwork that maintains its integrity over decades.</p>
+            </div>
+            <div class="why-card reveal">
+                <svg class="why-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+                <h3>Creativity</h3>
+                <p>No templates, no shortcuts. Each piece is a unique collaboration between artist vision and your story.</p>
+            </div>
+            <div class="why-card reveal">
+                <svg class="why-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <polyline points="9 12 11 14 15 10"/>
+                </svg>
+                <h3>Safety</h3>
+                <p>Hospital-grade sterilization, premium supplies, and rigorous protocols. Your wellbeing is non-negotiable.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Work Section -->
+    <section class="work-section" id="work">
+        <div class="work-header">
+            <div>
+                <span class="section-label">Selected Work</span>
+                <h2 class="section-title">Portfolio</h2>
+            </div>
+            <div class="work-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="realism">Realism</button>
+                <button class="filter-btn" data-filter="traditional">Traditional</button>
+                <button class="filter-btn" data-filter="minimalist">Minimalist</button>
+                <button class="filter-btn" data-filter="geometric">Geometric</button>
+            </div>
+        </div>
+        <div class="work-grid">
+            <div class="work-item reveal" data-category="realism">
+                <img src="https://images.unsplash.com/photo-1590246814883-57c511e76d2c?w=800&q=80" alt="Realistic portrait tattoo" loading="lazy">
+                <div class="work-overlay">
+                    <div class="work-info">
+                        <h4>Eternal Gaze</h4>
+                        <span>Realism • Black & Grey</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item reveal" data-category="minimalist">
+                <img src="https://images.unsplash.com/photo-1560707303-4e980ce876ad?w=600&q=80" alt="Minimalist tattoo" loading="lazy">
+                <div class="work-overlay">
+                    <div class="work-info">
+                        <h4>Silent Lines</h4>
+                        <span>Minimalist</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item reveal" data-category="traditional">
+                <img src="https://images.unsplash.com/photo-1475403614135-5f1aa0eb5015?w=600&q=80" alt="Traditional tattoo" loading="lazy">
+                <div class="work-overlay">
+                    <div class="work-info">
+                        <h4>Bold Heritage</h4>
+                        <span>Traditional</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item reveal" data-category="geometric">
+                <img src="https://images.unsplash.com/photo-1612459284970-e8f027596582?w=600&q=80" alt="Geometric tattoo" loading="lazy">
+                <div class="work-overlay">
+                    <div class="work-info">
+                        <h4>Sacred Geometry</h4>
+                        <span>Geometric</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item reveal" data-category="realism">
+                <img src="https://images.unsplash.com/photo-1542556398-95fb5b9f9b48?w=600&q=80" alt="Floral tattoo" loading="lazy">
+                <div class="work-overlay">
+                    <div class="work-info">
+                        <h4>Botanical</h4>
+                        <span>Realism • Floral</span>
+                    </div>
+                </div>
+            </div>
+            <div class="work-item reveal" data-category="minimalist">
+                <img src="https://images.unsplash.com/photo-1568515045052-f9a854d70bfd?w=600&q=80" alt="Script tattoo" loading="lazy">
+                <div class="work-overlay">
+                    <div class="work-info">
+                        <h4>Written Soul</h4>
+                        <span>Script • Lettering</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Artist Spotlight -->
+    <section class="artist-section" id="artist">
+        <div class="artist-image reveal">
+            <img src="https://images.unsplash.com/photo-1581803118522-7b72a50f7e9f?w=800&q=80" srcset="https://images.unsplash.com/photo-1581803118522-7b72a50f7e9f?w=400&q=75 400w, https://images.unsplash.com/photo-1581803118522-7b72a50f7e9f?w=600&q=80 600w, https://images.unsplash.com/photo-1581803118522-7b72a50f7e9f?w=800&q=80 800w" sizes="(max-width: 768px) 100vw, 50vw" alt="Lead Artist RK" loading="lazy">
+        </div>
+        <div class="artist-content reveal">
+            <span class="artist-label">Lead Artist</span>
+            <h2 class="artist-name">Rohan Kapoor</h2>
+            <p class="artist-bio">With over 16 years of experience and more than 5,000 tattoos to his name, Rohan has established himself as one of India's most sought-after tattoo artists. His journey began in the streets of Goa, where he developed his signature style that blends photorealism with artistic interpretation.</p>
+            <div class="artist-achievements">
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                    <span>India's Best Tattoo Artist 2024</span>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    </div>
+                    <span>Featured in Inked Magazine</span>
+                </div>
+                <div class="achievement">
+                    <div class="achievement-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                    </div>
+                    <span>Trained 12 Master Artists</span>
+                </div>
+            </div>
+            <a href="#" class="btn-secondary" style="display: inline-block; text-align: center; max-width: 250px;">Meet the Artist</a>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="reviews-section" id="reviews">
+        <div class="reviews-header reveal">
+            <div class="google-badge">
+                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+                <div>
+                    <span>4.9 Rating</span>
+                    <div class="stars">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="reviews-slider">
+            <div class="reviews-track">
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">AK</div>
+                            <div class="reviewer-info">
+                                <h4>Ananya Kulkarni</h4>
+                                <span>2 weeks ago</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                    <p class="review-text">"Rohan's attention to detail is extraordinary. He transformed my vision into a masterpiece that exceeds my expectations. The studio's atmosphere is calm and professional."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">MP</div>
+                            <div class="reviewer-info">
+                                <h4>Marcus Pereira</h4>
+                                <span>1 month ago</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                    <p class="review-text">"Third tattoo with RK's and they never disappoint. The hygiene standards are impeccable, and the aftercare guidance was thorough. Truly a premium experience."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">SD</div>
+                            <div class="reviewer-info">
+                                <h4>Sara Desai</h4>
+                                <span>3 weeks ago</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                    <p class="review-text">"Got my first tattoo here and the experience was incredible. They took time to understand my idea and suggested improvements. The result is beyond beautiful."</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-header">
+                        <div class="reviewer">
+                            <div class="reviewer-avatar">VN</div>
+                            <div class="reviewer-info">
+                                <h4>Vikram Nair</h4>
+                                <span>1 week ago</span>
+                            </div>
+                        </div>
+                        <div class="stars">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                        </div>
+                    </div>
+                    <p class="review-text">"The sleeve I got here has gotten so many compliments. RK's team worked with me over 6 sessions, and every single one was a pleasure. Highest recommendation!"</p>
+                </div>
+            </div>
+        </div>
+        <div class="reviews-nav">
+            <button class="review-nav-btn" id="prevReview">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <button class="review-nav-btn" id="nextReview">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- Booking CTA Section -->
+    <section class="booking-section" id="contact">
+        <div class="booking-title reveal">Your next tattoo starts with a conversation.</div>
+        <p class="booking-subtitle reveal">Book a free consultation and let's bring your vision to life. Our team is ready to guide you through every step.</p>
+        <div class="booking-buttons reveal">
+            <a href="#" class="btn-primary">Book Consultation</a>
+            <a href="#" class="btn-whatsapp">
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">RK<span>'s</span></div>
+            <div class="footer-links">
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    Instagram
+                </a>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                    Google Maps
+                </a>
+                <a href="#">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                    Email
+                </a>
+            </div>
+            <div class="footer-copy">© 2024 RK's Tattoo Studio. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lenis smooth scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            direction: 'vertical',
+            gestureDirection: 'vertical',
+            smooth: true,
+            smoothTouch: false,
+            touchMultiplier: 2,
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // GSAP ScrollTrigger integration with Lenis
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const cursorGlow = document.querySelector('.cursor-glow');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+        });
+
+        function animateCursor() {
+            cursorX += (mouseX - cursorX) * 0.15;
+            cursorY += (mouseY - cursorY) * 0.15;
+
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            cursorGlow.style.left = cursorX + 'px';
+            cursorGlow.style.top = cursorY + 'px';
+
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover effect on interactive elements
+        const interactiveElements = document.querySelectorAll('a, button, .work-item, .why-card, .review-card');
+        interactiveElements.forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // Loader
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                gsap.to('.loader', {
+                    opacity: 0,
+                    duration: 0.5,
+                    onComplete: () => {
+                        document.querySelector('.loader').style.display = 'none';
+                        initAnimations();
+                    }
+                });
+            }, 2200);
+        });
+
+        // Initialize animations after loader
+        function initAnimations() {
+            // Hero text reveal animation
+            const heroTitle = document.querySelector('.hero-title');
+            const text = heroTitle.textContent;
+            heroTitle.innerHTML = '';
+
+            text.split(' ').forEach((word, i) => {
+                const wordSpan = document.createElement('span');
+                wordSpan.className = 'word';
+                wordSpan.style.marginRight = '0.25em';
+
+                word.split('').forEach((char) => {
+                    const charSpan = document.createElement('span');
+                    charSpan.className = 'char';
+                    charSpan.textContent = char;
+                    wordSpan.appendChild(charSpan);
+                });
+
+                heroTitle.appendChild(wordSpan);
+            });
+
+            // Hero label fade in
+            gsap.to('.hero-label', {
+                opacity: 1,
+                duration: 1,
+                delay: 0.3
+            });
+
+            // Hero title character animation
+            gsap.to('.hero-title .char', {
+                y: 0,
+                duration: 1,
+                stagger: 0.03,
+                ease: 'power3.out',
+                delay: 0.5
+            });
+
+            // Hero subtitle fade in
+            gsap.to('.hero-subtitle', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 1
+            });
+
+            // Hero CTAs fade in
+            gsap.to('.hero-ctas', {
+                opacity: 1,
+                y: 0,
+                duration: 1,
+                delay: 1.2
+            });
+
+            // Scroll indicator
+            gsap.to('.scroll-indicator', {
+                opacity: 1,
+                duration: 1,
+                delay: 1.5
+            });
+
+            // Scroll reveal animations
+            gsap.utils.toArray('.reveal').forEach((elem) => {
+                gsap.fromTo(elem,
+                    { opacity: 0, y: 50 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: elem,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none'
+                        }
+                    }
+                );
+            });
+
+            // Parallax hero image
+            gsap.to('.hero-bg', {
+                yPercent: 30,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: '.hero',
+                    start: 'top top',
+                    end: 'bottom top',
+                    scrub: true
+                }
+            });
+
+            // Stats counter animation
+            document.querySelectorAll('.stat-number').forEach(stat => {
+                const text = stat.textContent;
+                const isText = isNaN(parseInt(text));
+
+                if (!isText) {
+                    const target = parseInt(text.replace(/[^0-9]/g, ''));
+                    const suffix = text.replace(/[0-9]/g, '');
+                    let current = 0;
+
+                    const counter = setInterval(() => {
+                        current += Math.ceil(target / 50);
+                        if (current >= target) {
+                            current = target;
+                            clearInterval(counter);
+                        }
+                        stat.textContent = current + suffix;
+                    }, 30);
+                }
+            });
+
+            // Work grid hover parallax
+            document.querySelectorAll('.work-item').forEach(item => {
+                item.addEventListener('mousemove', (e) => {
+                    const rect = item.getBoundingClientRect();
+                    const x = (e.clientX - rect.left) / rect.width - 0.5;
+                    const y = (e.clientY - rect.top) / rect.height - 0.5;
+
+                    gsap.to(item.querySelector('img'), {
+                        x: x * 20,
+                        y: y * 20,
+                        duration: 0.5
+                    });
+                });
+
+                item.addEventListener('mouseleave', () => {
+                    gsap.to(item.querySelector('img'), {
+                        x: 0,
+                        y: 0,
+                        duration: 0.5
+                    });
+                });
+            });
+        }
+
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.nav-mobile-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        const mobileMenuClose = document.querySelector('.mobile-menu-close');
+
+        mobileToggle.addEventListener('click', () => {
+            mobileMenu.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+
+        if (mobileMenuClose) {
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        // Reviews slider
+        const track = document.querySelector('.reviews-track');
+        const prevBtn = document.getElementById('prevReview');
+        const nextBtn = document.getElementById('nextReview');
+        let currentSlide = 0;
+        let slideWidth = 400;
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        function updateSlider() {
+            const cardWidth = track.querySelector('.review-card')?.offsetWidth || 300;
+            const gap = 32;
+            gsap.to(track, {
+                x: -currentSlide * (cardWidth + gap),
+                duration: 0.5,
+                ease: 'power2.out'
+            });
+        }
+
+        function updateSlideWidth() {
+            slideWidth = track.querySelector('.review-card')?.offsetWidth || 300;
+        }
+
+        nextBtn.addEventListener('click', () => {
+            if (currentSlide < track.children.length - 1) {
+                currentSlide++;
+                updateSlider();
+            }
+        });
+
+        prevBtn.addEventListener('click', () => {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlider();
+            }
+        });
+
+        // Touch swipe support for mobile
+        const reviewsSlider = document.querySelector('.reviews-slider');
+        if (reviewsSlider) {
+            reviewsSlider.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            reviewsSlider.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const swipeThreshold = 50;
+
+                if (touchStartX - touchEndX > swipeThreshold) {
+                    // Swipe left - next
+                    if (currentSlide < track.children.length - 1) {
+                        currentSlide++;
+                        updateSlider();
+                    }
+                } else if (touchEndX - touchStartX > swipeThreshold) {
+                    // Swipe right - prev
+                    if (currentSlide > 0) {
+                        currentSlide--;
+                        updateSlider();
+                    }
+                }
+            }, { passive: true });
+        }
+
+        window.addEventListener('resize', () => {
+            updateSlideWidth();
+            updateSlider();
+        });
+
+        // Portfolio filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const workItems = document.querySelectorAll('.work-item');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                workItems.forEach(item => {
+                    if (filter === 'all' || item.dataset.category === filter) {
+                        gsap.to(item, { opacity: 1, scale: 1, duration: 0.3 });
+                        item.style.pointerEvents = 'auto';
+                    } else {
+                        gsap.to(item, { opacity: 0.3, scale: 0.95, duration: 0.3 });
+                        item.style.pointerEvents = 'none';
+                    }
+                });
+            });
+        });
+
+        // Magnetic button effect
+        document.querySelectorAll('.btn-primary, .btn-secondary, .nav-cta').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+
+                gsap.to(btn, {
+                    x: x * 0.3,
+                    y: y * 0.3,
+                    duration: 0.3
+                });
+            });
+
+            btn.addEventListener('mouseleave', () => {
+                gsap.to(btn, {
+                    x: 0,
+                    y: 0,
+                    duration: 0.3
+                });
+            });
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href && href.length > 1) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        lenis.scrollTo(target, { offset: -80 });
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
